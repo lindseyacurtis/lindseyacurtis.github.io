@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tomatoes: a project by Lindsey Curtis.">
+  <title>Tomatoes | Lindsey Curtis</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header / Navigation (same as home page; links point back to it) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Lindsey Curtis</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#contact" class="btn btn-small">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Project title ===== -->
+    <section class="project-hero">
+      <div class="container narrow">
+        <a href="../index.html#work" class="back-link">&larr; All projects</a>
+        <p class="eyebrow">Plant Biology, Phytohormone Signalling</p>
+        <h1>Tomatoes</h1>
+        <p class="lead">Uncovering the Role of Hormones in Improving the Regeneration Rate of Tomato Tissue Culture</p>
+        <p class="project-meta">Center for Applied Genetic Technology, University of Georgia, January 2025 - May 2025</p>
+        <img src="../images/tomatoes.jpg" alt="Young tomato shoots growing from tissue culture in a petri dish" class="project-image" style="aspect-ratio: auto">
+      </div>
+    </section>
+
+    <!-- ===== Project details ===== -->
+    <section class="project-body">
+      <div class="container narrow">
+        <p>Tissue culture is a laboratory technique that allows fragments of tissue to grow in a sterile environment and it has several important applications in biodiversity conservation and transgenic research. Cotyledons growing in tissue culture lack the structures of a full plant that are needed to synthesize and transport organic molecules such as hormones, so growth hormones need to be added exogenously. Existing tissue culture protocols differ regarding the amount and type of hormones, with some protocols calling for higher levels of zeatin, a cytokinin that promotes undifferentiated cell growth, and some calling for higher levels of Indole-3-acetic acid (IAA), an auxin that promotes cell division and organ formation. Different tomato lines perform better or worse in different hormone concentrations. This study seeks to clarify the role of IAA in shoot and root formation for 50 tomato lines, and to lay the groundwork for future genetic analysis that will seek genes mediating this relationship.</p>
+
+        <p>I performed tissue cultures on cotyledons from tomato lines of interest, in media with differing IAA concentrations, with the expectation that hormone concentration and tomato line background would both have significant effects on the organ regeneration rate of explanted tissue.</p>
+
+        <!-- Lab photos, side by side -->
+        <div class="figure-pair">
+          <figure class="project-figure">
+            <img src="../images/tomato-explants.png" alt="Tomato cotyledon explants spread on culture medium in a petri dish">
+          </figure>
+          <figure class="project-figure">
+            <img src="../images/tomato-regeneration.png" alt="Tomato explants regenerating shoots and roots in a culture dish">
+          </figure>
+        </div>
+
+        <p class="after-figure">IAA treatment has a significant effect on shoot and root regeneration rate, but this effect is mediated by the genetics of the plant, with some backgrounds having stronger responses than others, and in different directions. IAA-treated cotyledons had a higher shoot regeneration-rate, but there was also more variance in this group, due to genetic differences between backgrounds. The ANOVA also indicated significant difference between IAA-treated and non-IAA-treated tissue in terms of root generation. For roots, there was much less variance within the IAA-treated group, with rates consistently close to 100%, whereas the non-IAA-treated groups varied widely in their root regeneration rates. My findings lent support to the hypothesis that increasing IAA concentration improves the efficiency of organ formation for explanted tomato cotyledons in tissue culture.</p>
+
+        <!-- Figures: click to open full size -->
+        <figure class="project-figure">
+          <a href="../images/tomato-rooting-boxplot.png" target="_blank" rel="noopener">
+            <img src="../images/tomato-rooting-boxplot.png" alt="Box plot of rooting rate with and without IAA; IAA-treated explants root at rates near 100%, while untreated explants vary widely around a median near 37%">
+          </a>
+        </figure>
+        <figure class="project-figure">
+          <a href="../images/tomato-rates-by-line.png" target="_blank" rel="noopener">
+            <img src="../images/tomato-rates-by-line.png" alt="Bar chart comparing IAA and no-IAA regeneration rates for each tomato line (BGV number), showing responses that vary in size and direction between lines">
+          </a>
+        </figure>
+
+        <h2>Links</h2>
+        <ul>
+          <li><a href="../papers/tomato-iaa-regeneration-poster.pdf" target="_blank" rel="noopener">Poster</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Lindsey Curtis. All rights reserved.</p>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/lindsey-curtis" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/lindseyacurtis" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:lindseyacurtis@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

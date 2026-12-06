@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Butterflies: a project by Lindsey Curtis.">
+  <title>Butterflies | Lindsey Curtis</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header / Navigation (same as home page; links point back to it) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Lindsey Curtis</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#contact" class="btn btn-small">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Project title ===== -->
+    <section class="project-hero">
+      <div class="container narrow">
+        <a href="../index.html#work" class="back-link">&larr; All projects</a>
+        <p class="eyebrow">Ecology and Conservation</p>
+        <h1>Butterflies</h1>
+        <p class="lead">Exploring the effects of air temperature on Monarch Butterfly's reproductive diapause</p>
+        <p class="project-meta">Odum School of Ecology, University of Georgia, August 2024 - December 2024</p>
+        <img src="../images/butterflies.jpg" alt="A swallowtail butterfly with its wings spread on a dark surface" class="project-image" style="object-position: center 45%">
+      </div>
+    </section>
+
+    <!-- ===== Project details ===== -->
+    <section class="project-body">
+      <div class="container narrow">
+        <p>Monarch butterflies are a migratory species of butterfly native to North America, famous for their annual migration across the North American continent, from their breeding grounds in the northern United States and Canada down to their overwintering grounds in central Mexico. To make the vast sweep from south to north and back again, successive broods emerge across the migratory corridors and continue the journey, rather than a single monarch making the entire journey. But migrating monarchs and breeding monarchs are physiologically different in terms of metabolism and endocrinology: environmental cues related to signals from plant molecules and daylight exposure induce either the migratory or breeding phenotype. Migrating monarchs remain in a state of reproductive diapause, where reproductive development is arrested in favor of increased energetic investment in flying.</p>
+
+        <p>The origins of the phenomenon of migration are unknown, but the numbers of migrating monarchs are steadily declining. The reasons for this decline are not fully understood, and likely consist of a combination of factors related to anthropogenic land use changes, changing milkweed species composition, and changing climate. Recent analysis has indicated that a major factor for monarch migration success is the weather during breeding season, particularly extremely hot summers that make survival less likely. Producing an integrated and effective model of how and why monarchs enter reproductive versus migratory modes is of critical importance to preserving the phenomenon of monarch migration.</p>
+
+        <p>To answer this question, I used data collected from the citizen science program Journey North, and sorted observations, which are associated with dates, latitudes, and longitudes, into categories of behavior (nectaring, flying, aggregate roosting, resting, ovipositing, emergence and mating). I then combined these observations with weather data, specifically local air temperature minimum and maximums, to seek patterns between temperature and behavior category in order to determine whether temperature has an effect on whether monarchs are in a migratory versus reproductive state.</p>
+
+        <p>My findings indicated that temperature has a significant effect on the behavior of monarchs, with higher temperatures being associated with a lower proportion of migrating monarchs, and a higher proportion of breeding monarchs. This implies that increasing temperatures may contribute to migratory dropout, not only by increasing the risk of death, but also by inducing the reproductive phenotype and ending the reproductive diapause necessary for long migrations.</p>
+
+        <p>This was the first project confirming the link using behavioral data.</p>
+
+        <!-- Figures: click to open full size -->
+        <figure class="project-figure">
+          <a href="../images/monarch-temp-by-day.png" target="_blank" rel="noopener">
+            <img src="../images/monarch-temp-by-day.png" alt="Scatter plot of Julian day versus maximum temperature in the Midwest, with breeding and migratory monarch observations and trend lines for each">
+          </a>
+        </figure>
+        <figure class="project-figure">
+          <a href="../images/monarch-temp-boxplots.png" target="_blank" rel="noopener">
+            <img src="../images/monarch-temp-boxplots.png" alt="Box plots comparing daily maximum and minimum temperatures for breeding and migratory monarch observations; breeding observations occur at higher temperatures">
+          </a>
+        </figure>
+
+        <h2>Links</h2>
+        <ul>
+          <li><a href="../papers/monarch-temperature-diapause.pdf" target="_blank" rel="noopener">Paper</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Lindsey Curtis. All rights reserved.</p>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/lindsey-curtis" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/lindseyacurtis" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:lindseyacurtis@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

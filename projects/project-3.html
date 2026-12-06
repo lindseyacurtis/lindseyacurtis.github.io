@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CLDN18.2: a project by Lindsey Curtis.">
+  <title>CLDN18.2 | Lindsey Curtis</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header / Navigation (same as home page; links point back to it) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Lindsey Curtis</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#contact" class="btn btn-small">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Project title ===== -->
+    <section class="project-hero">
+      <div class="container narrow">
+        <a href="../index.html#work" class="back-link">&larr; All projects</a>
+        <p class="eyebrow">Oncology, Clinical Trials</p>
+        <h1>CLDN18.2</h1>
+        <p class="lead">Sorting clinical trials for a drug target of interest</p>
+        <p class="project-meta">Independent project, December 2026</p>
+        <img src="../images/cldn18-render.jpg" alt="3D ribbon structure of a CLDN18.2-targeting antibody fragment (purple and orange) bound to the CLDN18.2 protein (green)" class="project-image img-white">
+      </div>
+    </section>
+
+    <!-- ===== Project details ===== -->
+    <section class="project-body">
+      <div class="container narrow">
+        <p>CLDN18.2 is an isoform of a protein often expressed in gastric cancers in locations that make it unusually accessible to circulating antibodies, while normal expression is confined to tight inaccessible junctions. This expression pattern makes it an extremely useful drug target across multiple drug mechanisms including naked antibodies, ADCs, bispecific T-cell engagers, and CAR-T therapy.</p>
+
+        <p>The major bottleneck to CLDN18.2-based treatments is determining eligibility. Because CLDN18.2 is one of multiple isoforms, bulk RNA sequence data paints a poor picture of expression of the actual protein of interest. Liquid biopsies in general are ineffective here, since protein localization is key to drug mechanisms: healthy gastric tissue expresses CLDN18.2 but in inaccessible locations for circulating drugs, whereas tumors often express this protein on their surface. Immunohistochemistry assays of tumor biopsies are necessary to determine eligibility for treatment, but thresholds differ between trials and treatment groups, both in terms of percent of tumor cells expressing the protein and the intensity of the stain.</p>
+
+        <p>This project constitutes an attempt at mapping a complicated trial landscape, exploring which drugs are in development, their mechanisms of action, their location, and their eligibility requirements.</p>
+
+        <p>Trial records were retrieved programmatically from the ClinicalTrials.gov API (v2) in R on November 27th 2026, using a two-stage design. A broad first pass queried the relevant condition space with a restricted field projection, producing a local cache for iterative filtering without repeated API calls. Candidate trials were then identified by regular-expression matching across titles, intervention names, registered synonyms, and keywords, accommodating the target’s many orthographic variants. Because a substantial share of records reference agents only by development code, the code-name dictionary was built iteratively: each matching pass surfaced new agent identifiers, which were fed back into the search until coverage stabilized. Full study records were retrieved for surviving trials only.</p>
+
+        <p>Eligibility thresholds are not a structured field in ClinicalTrials.gov — they appear as unparsed free text within a single criteria string. Percent-positive cutoffs, minimum staining intensity, and specimen requirements (archival versus fresh biopsy) were extracted by parsing that text, with normalization for inconsistent encoding of comparison operators and scoring notation. Trial sites were unnested to one record per trial-location and mapped using geocoordinates supplied in the API response, with site-level recruitment status retained alongside trial-level status.</p>
+
+        <p>Interactive filters allow trials to be subset by biomarker eligibility criteria, letting a user see how the qualifying trial set changes as the IHC threshold shifts.</p>
+
+        <!-- Interactive trial map, embedded from GitHub Pages -->
+        <figure class="project-figure map-figure">
+          <iframe class="map-embed" src="https://lindseyacurtis.github.io/CLDN18.2-Trial-Map/?embed" title="Interactive map of CLDN18.2 clinical trial sites" loading="lazy"></iframe>
+          <figcaption><a href="https://lindseyacurtis.github.io/CLDN18.2-Trial-Map/" target="_blank" rel="noopener">Open the full-screen map &rarr;</a></figcaption>
+        </figure>
+
+        <p class="after-figure">This being said, coverage is bounded by what is registered on ClinicalTrials.gov. A meaningful share of CLDN18.2 development is based in China and registered on separate registries, so trial counts are a lower bound and the geographic distribution understates activity in Asia.</p>
+
+        <p>Extension in progress: classification of each agent by therapeutic mechanism — coded along separate axes for modality, effector mechanism, and combination regimen, rather than as a single category, since format and mechanism of action vary independently.</p>
+
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://github.com/lindseyacurtis/CLDN18.2-Trial-Map" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Lindsey Curtis. All rights reserved.</p>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/lindsey-curtis" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/lindseyacurtis" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:lindseyacurtis@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
